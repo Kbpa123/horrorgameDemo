@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94ceccee54b034a42a5b81a375f7e264, type: 3}
+  m_Name: Clue04_ExpressWaybill
+  m_EditorClassIdentifier: Assembly-CSharp::HorrorGame.Core.ClueDataSO
+  _clueId: Clue04_ExpressWaybill
+  _clueTitle: "\u300A\u672A\u62C6\u5C01\u7684\u5FEB\u9012\u5355\u300B"
+  _countsAsCoreClue: 1
+  _surfaceHorrorText: "\u5FEB\u9012\u9762\u5355\u6CBE\u6EE1\u9ED1\u6E0D\uFF0C\u53EA\u9732\u51FA\u2018\u6797\u5B87\uFF08\u7CBE\u795E\u89C2\u5BDF\uFF09\u2019\u5B57\u6837\uFF0C\u50CF\u67D0\u79CD\u628A\u75AF\u5B50\u9501\u95E8\u5173\u62BC\u7684\u79FB\u4EA4\u8BB0\u5F55\u3002"
+  _backTruthText: "\u526F\u8054\u5907\u6CE8\uFF08\u4EB2\u54E5\u54E5\u586B\u5199\uFF09\uFF1A\u2018\u7597\u517B\u9662\u52A0\u6025\u5BC4\u51FA\u7684\u6297\u5E7B\u89C9\u5907\u7528\u5904\u65B9\u836F\uFF0C\u8BF7\u52A1\u5FC5\u4ECA\u665A\u9001\u8FBE\uFF0C\u6211\u5F1F\u5F1F\u65AD\u836F\u6491\u4E0D\u4F4F\u3002\u2019"
+  _glitchSeed: 4004
+  _interactionPromptOverride: "[E] \u67E5\u770B\u8336\u51E0\u5FEB\u9012\u5355"
+  _onReadMonologue: "\u8FD9\u662F\u54E5\u54E5\u66FF\u6211\u8054\u7CFB\u7597\u517B\u9662\u52A0\u6025\u5BC4\u6765\u7684\u836F\u2026\u2026"
+  _onReadMonologueDuration: 4.8

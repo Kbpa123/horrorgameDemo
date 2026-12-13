@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94ceccee54b034a42a5b81a375f7e264, type: 3}
+  m_Name: Clue_Verify_01_IntakeNote
+  m_EditorClassIdentifier: Assembly-CSharp::HorrorGame.Core.ClueDataSO
+  _clueId: CLUE_VERIFY_01
+  _clueTitle: Hospital Intake Note
+  _countsAsCoreClue: 1
+  _surfaceHorrorText: 'PATIENT #17 ADMITTED AT 03:15 AM.
+
+    DO NOT TRUST THE WINDMILL
+    BELLS.'
+  _backTruthText: 'BACKSIDE NOTE:
+
+    The bells are only the speaker outside Ward
+    4B. Do not push the door when the pounding starts.'
+  _interactionPromptOverride: 
+  _onReadMonologue: Wait... the dates on the back do not match my memory.
+  _onReadMonologueDuration: 4.5

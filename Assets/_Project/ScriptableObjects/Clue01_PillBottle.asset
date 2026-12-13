@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94ceccee54b034a42a5b81a375f7e264, type: 3}
+  m_Name: Clue01_PillBottle
+  m_EditorClassIdentifier: Assembly-CSharp::HorrorGame.Core.ClueDataSO
+  _clueId: Clue01_PillBottle
+  _clueTitle: "\u300A\u6495\u788E\u7684\u51FA\u9662\u533B\u5631\u300B"
+  _countsAsCoreClue: 1
+  _surfaceHorrorText: "\u4E3B\u6CBB\u533B\u5631\uFF1A\u60A3\u8005\u65AD\u836F\u540E\u4F1A\u51FA\u73B0\u4E25\u91CD\u89C6\u542C\u626D\u66F2\u3001\u9605\u8BFB\u969C\u788D\u4E0E\u88AB\u5BB3\u5984\u60F3\uFF0C\u5E38\u5C06\u8EAB\u8FB9\u7684\u4EB2\u4EBA\u8BEF\u770B\u4F5C\u6F06\u9ED1\u602A\u7269\uFF0C\u5E76\u4EA7\u751F\u5F3A\u70C8\u7684\u9501\u95E8\u9632\u536B\u51B2\u52A8\u3002"
+  _backTruthText: "\u836F\u74F6\u5E95\u90E8\u7684\u624B\u5199\u4FBF\u7B7E\uFF08\u4EB2\u54E5\u54E5\u7B14\u8FF9\uFF09\uFF1A\u2018\u5F1F\uFF0C\u4F60\u628A\u5907\u7528\u836F\u5FD8\u5728\u7597\u517B\u9662\u4E86\uFF0C\u54E5\u660E\u65E9\u518D\u53BB\u53D6\u3002\u5BB6\u91CC\u6709\u6211\u548C\u5AC2\u5B50\u5728\uFF0C\u522B\u6015\uFF0C\u665A\u4E0A\u8BB0\u5F97\u65E9\u70B9\u7761\u3002\u2019"
+  _glitchSeed: 1001
+  _interactionPromptOverride: "[E] \u67E5\u770B\u5E8A\u5934\u7EB8\u6761"
+  _onReadMonologue: "\u2026\u2026\u5907\u7528\u836F\u843D\u5728\u7597\u517B\u9662\u4E86\uFF1F\u95E8\u5916\u90A3\u4E2A\u4F4E\u77EE\u5598\u6C14\u7684\u9ED1\u5F71\uFF0C\u5230\u5E95\u662F\u4EC0\u4E48\u4E1C\u897F\uFF1F"
+  _onReadMonologueDuration: 4.8

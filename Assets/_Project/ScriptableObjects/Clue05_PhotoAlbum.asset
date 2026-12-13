@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94ceccee54b034a42a5b81a375f7e264, type: 3}
+  m_Name: Clue05_PhotoAlbum
+  m_EditorClassIdentifier: Assembly-CSharp::HorrorGame.Core.ClueDataSO
+  _clueId: Clue05_PhotoAlbum
+  _clueTitle: "\u300A\u6B8B\u7F3A\u7684\u5BB6\u5EAD\u76F8\u518C\u300B"
+  _countsAsCoreClue: 1
+  _surfaceHorrorText: "\u7167\u7247\u91CC\u51E0\u4E2A\u9AD8\u77EE\u4E0D\u4E00\u7684\u4EBA\u5F71\u8138\u90E8\u6A21\u7CCA\u53D1\u9ED1\uFF0C\u80CC\u540E\u662F\u7597\u517B\u9662\u5916\u90A3\u5EA7\u9AD8\u8038\u7684\u9EC4\u8272\u98CE\u8F66\uFF0C\u5B9B\u5982\u4E00\u7FA4\u76EF\u7740\u6211\u7684\u602A\u7269\u3002"
+  _backTruthText: "\u76F8\u7EB8\u80CC\u9762\uFF08\u4EB2\u54E5\u54E5\u7B14\u8FF9\uFF09\uFF1A\u2018\u63A5\u5F1F\u5F1F\u51FA\u9662\u5168\u5BB6\u798F\u2014\u2014\u6211\u548C\u5AC2\u5B50\u3001\u5C0F\u5B9D\uFF0C\u8FD8\u6709\u5BB6\u95E8\u53E3\u7B49\u4F60\u7684\u5927\u9ED1\u72D7\u3002\u98CE\u8F66\u9547\u53EA\u662F\u7597\u517B\u9662\u5916\u7684\u5C0F\u9662\uFF0C\u56DE\u5BB6\u5427\u3002\u2019"
+  _glitchSeed: 5005
+  _interactionPromptOverride: "[E] \u7FFB\u770B\u8FB9\u67DC\u76F8\u518C"
+  _onReadMonologue: "\u9AD8\u4E2A\u9A7C\u80CC\u7684\u662F\u54E5\u54E5\u3001\u9AD8\u6311\u7684\u662F\u5AC2\u5B50\u3001\u77EE\u5C0F\u7684\u662F\u5C0F\u4F84\u5B50\u3001\u4F0F\u5730\u7684\u662F\u5927\u9ED1\u72D7\u2026\u2026\u6309
+    [Tab] \u91CD\u8BFB\u5148\u524D\u7684\u7EBF\u7D22\u5427\u3002"
+  _onReadMonologueDuration: 4.8

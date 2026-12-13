@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94ceccee54b034a42a5b81a375f7e264, type: 3}
+  m_Name: Clue02_Receipt
+  m_EditorClassIdentifier: Assembly-CSharp::HorrorGame.Core.ClueDataSO
+  _clueId: Clue02_Receipt
+  _clueTitle: "\u300A\u95E8\u7F1D\u585E\u8FDB\u7684\u6D82\u9E26\u7EB8\u6761\u300B"
+  _countsAsCoreClue: 1
+  _surfaceHorrorText: "\u6B6A\u6B6A\u626D\u626D\u7684\u8721\u7B14\u5B57\u753B\u7740\u4E00\u4E2A\u5927\u9ED1\u5F71\u602A\u7269\u548C\u51E0\u6761\u6293\u75D5\uFF1A\u2018\u9501\u95E8\uFF01\u602A\u7269\u5C31\u5728\u95E8\u5916\uFF0C\u4E0D\u51C6\u51FA\u6765\uFF0C\u5FEB\u6EDA\u51FA\u53BB\uFF01\u2019"
+  _backTruthText: "\u7EB8\u6761\u80CC\u9762\u662F7\u5C81\u5C0F\u4F84\u5B50\u7A1A\u5AE9\u7684\u5B57\u8FF9\u4E0E\u753B\uFF1A\u2018\u602A\u53D4\u53D4\u522B\u6015\uFF0C\u5927\u9ED1\u72D7\u53EA\u662F\u60F3\u627E\u4F60\u73A9\uFF0C\u6211\u5077\u5077\u628A\u7ED8\u672C\u4ECE\u95E8\u7F1D\u585E\u7ED9\u4F60\uFF0C\u660E\u5929\u966A\u6211\u62FC\u79EF\u6728\u597D\u4E0D\u597D\uFF1F\u2019"
+  _glitchSeed: 2002
+  _interactionPromptOverride: "[E] \u6361\u8D77\u95E8\u7F1D\u4E0B\u7684\u6D82\u9E26\u7EB8\u6761"
+  _onReadMonologue: "\u95E8\u7F1D\u4E0B\u9762\u585E\u8FDB\u4E86\u602A\u4E1C\u897F\u2026\u2026\u8D70\u5ECA\u91CC\u6709\u4E2A\u9AD8\u6311\u7EA4\u7EC6\u7684\u9ED1\u5F71\u6B63\u63D0\u7740\u94C1\u76D2\u671D\u5367\u5BA4\u8D70\u6765\uFF01\u5FEB\u8EB2\u8FDB\u8863\u67DC\uFF01"
+  _onReadMonologueDuration: 4.8

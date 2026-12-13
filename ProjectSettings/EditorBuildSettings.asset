@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/_Project/Scenes/Scene00_Prologue_Windmill.unity
+    guid: af5ab0ccd371eed4ab1938b21f4bba41
+  - enabled: 1
+    path: Assets/_Project/Scenes/Scene02_Act2_HallwayLivingRoom.unity
+    guid: 99508c66f01611540a937723c4ae9de6
+  - enabled: 1
+    path: Assets/_Project/Scenes/Scene03_Act3_PTLoopCorridor.unity
+    guid: 4149886b1ed90124fabec0a4da041e90
+  - enabled: 1
+    path: Assets/_Project/Scenes/Scene04_Finale_Bedroom.unity
+    guid: 6eb8612b1170c764ca94c922fe8532e5
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_UseUCBPForAssetBundles: 0
