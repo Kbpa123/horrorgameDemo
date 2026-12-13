@@ -426,8 +426,8 @@ namespace HorrorGame.Editor
             GameObject outsideRoot = new GameObject("OutsideHallway_And_LivingRoom");
             outsideRoot.transform.SetParent(envRoot.transform, false);
 
-            CreateBox("Hallway_Floor", outsideRoot.transform, new Vector3(0f, -0.1f, 7.3f), new Vector3(7.0f, 0.2f, 8.6f), floorMat);
-            CreateBox("Hallway_Ceiling", outsideRoot.transform, new Vector3(0f, 3.1f, 7.3f), new Vector3(7.2f, 0.2f, 8.8f), wallMat);
+            CreateBox("Hallway_Floor", outsideRoot.transform, new Vector3(0f, -0.1f, 7.35f), new Vector3(7.0f, 0.2f, 8.5f), floorMat);
+            CreateBox("Hallway_Ceiling", outsideRoot.transform, new Vector3(0f, 3.1f, 7.35f), new Vector3(7.2f, 0.2f, 8.5f), wallMat);
 
             // 狭长门外过道墙体 (z: 3.15..6.5)
             CreateBox("Hallway_WallWest", outsideRoot.transform, new Vector3(-1.8f, 1.5f, 4.8f), new Vector3(0.2f, 3f, 3.4f), wallMat);
@@ -540,7 +540,7 @@ namespace HorrorGame.Editor
                 "CAM_01_Hallway",
                 cctvRoot.transform,
                 new Vector3(1.50f, 2.65f, 5.95f),
-                new Vector3(0f, 0.55f, 3.55f),
+                new Vector3(0f, 0.50f, 3.88f),
                 "CAM_01",
                 "门外过道",
                 monitorRt);
@@ -1043,7 +1043,7 @@ namespace HorrorGame.Editor
             GameObject hallwayShadow = CreateLowDogShadowFigure(
                 "Shadow_HallwayBlackDog",
                 act1Root.transform,
-                new Vector3(0f, 0f, 3.55f),
+                new Vector3(0f, 0f, 3.88f),
                 Quaternion.Euler(0f, 180f, 0f),
                 shadowMat,
                 hallucinationAuraMat,
@@ -1059,7 +1059,7 @@ namespace HorrorGame.Editor
                 woodMat,
                 paperMat);
 
-            GameObject doorCrackShadow = CreateBox("DoorCrack_ShadowBlocker", act1Root.transform, new Vector3(0f, 0.09f, 3.18f), new Vector3(0.62f, 0.18f, 0.20f), shadowMat);
+            GameObject doorCrackShadow = CreateBox("DoorCrack_ShadowBlocker", act1Root.transform, new Vector3(0f, 0.08f, 3.22f), new Vector3(0.62f, 0.16f, 0.14f), shadowMat);
             UnityEngine.Object.DestroyImmediate(doorCrackShadow.GetComponent<Collider>());
             doorCrackShadow.SetActive(false);
 
@@ -1084,7 +1084,7 @@ namespace HorrorGame.Editor
             shadowLunchbox.SetActive(false);
 
             Transform approachStart = CreateAnchor("WP_HallwayApproachStart", act1Root.transform, new Vector3(0f, 0f, 7.2f), Quaternion.Euler(0f, 180f, 0f));
-            Transform approachDoorStop = CreateAnchor("WP_HallwayDoorStop", act1Root.transform, new Vector3(0f, 0f, 3.45f), Quaternion.Euler(0f, 180f, 0f));
+            Transform approachDoorStop = CreateAnchor("WP_HallwayDoorStop", act1Root.transform, new Vector3(0f, 0f, 3.55f), Quaternion.Euler(0f, 180f, 0f));
 
             Transform enterWp0 = CreateAnchor("WP_EnterBedroom_0", act1Root.transform, new Vector3(0f, 0f, 2.15f), Quaternion.Euler(0f, 180f, 0f));
             Transform enterWp1 = CreateAnchor("WP_EnterBedroom_1_Nightstand", act1Root.transform, new Vector3(-0.98f, 0f, 0.25f), Quaternion.Euler(0f, -125f, 0f));
@@ -1125,7 +1125,7 @@ namespace HorrorGame.Editor
             seqSo.FindProperty("_doorCrackShadow").objectReferenceValue = doorCrackShadow;
             seqSo.FindProperty("_bedroomDoorPivot").objectReferenceValue = bedroomDoorPivot;
             seqSo.FindProperty("_doorClosedLocalEuler").vector3Value = Vector3.zero;
-            seqSo.FindProperty("_doorOpenLocalEuler").vector3Value = new Vector3(0f, -84f, 0f);
+            seqSo.FindProperty("_doorOpenLocalEuler").vector3Value = new Vector3(0f, 84f, 0f);
 
             seqSo.FindProperty("_hideCountdownDuration").floatValue = 10f;
             seqSo.FindProperty("_shadowWithLunchbox").objectReferenceValue = shadowLunchbox;

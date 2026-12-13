@@ -43,6 +43,8 @@ namespace HorrorGame.HorrorModules
         [SerializeField] private Transform _doorPivot = null;
         [SerializeField] private Vector3 _openLocalEuler = new Vector3(0f, -85f, 0f);
         [SerializeField, Min(0.1f)] private float _openDuration = 0.7f;
+        [Tooltip("启用后，纯水平旋转的门扇解锁时始终朝远离主角方向推开；箱盖类（含 X/Z 轴旋转）自动保持原方向。")]
+        [SerializeField] private bool _alwaysPushAwayFromPlayer = true;
         [SerializeField] private GameObject[] _objectsToDisableOnUnlock = null;
         [SerializeField] private GameObject[] _objectsToEnableOnUnlock = null;
         [SerializeField] private Light[] _lightsToEnableOnUnlock = null;
@@ -61,6 +63,8 @@ namespace HorrorGame.HorrorModules
         [SerializeField] private UnityEvent _onUnlocked = null;
 
         private bool _isUnlocked;
+        private Vector3 _closedLocalEuler;
+        private Vector3 _leafLocalCenterOffset;
         private Coroutine _doorCoroutine;
         private Coroutine _distractCoroutine;
 
@@ -69,6 +73,15 @@ namespace HorrorGame.HorrorModules
 
         /// <summary>成功解锁/通电/引开目标事件</summary>
         public event Action OnUnlocked;
+
+        private void Awake()
+        {
+            if (_doorPivot != null)
+            {
+                _closedLocalEuler = _doorPivot.localEulerAngles;
+                _leafLocalCenterOffset = SimpleHingedDoor.ComputeLeafLocalCenterOffset(_doorPivot, transform);
+            }
+        }
 
         private void OnDisable()
         {
@@ -130,7 +143,8 @@ namespace HorrorGame.HorrorModules
 
             if (_doorPivot != null)
             {
-                _doorCoroutine = StartCoroutine(SwingDoorRoutine());
+                Quaternion endRot = ResolveUnlockRotation(interactor != null ? interactor.transform : null);
+                _doorCoroutine = StartCoroutine(SwingDoorRoutine(endRot));
             }
 
             if (_distractedTarget != null && _distractionWaypoints != null && _distractionWaypoints.Length > 0)
@@ -204,10 +218,28 @@ namespace HorrorGame.HorrorModules
             }
         }
 
-        private IEnumerator SwingDoorRoutine()
+        private Quaternion ResolveUnlockRotation(Transform interactorTransform)
+        {
+            bool isPureHorizontalDoor = Mathf.Abs(_openLocalEuler.y) > 1f
+                && Mathf.Abs(_openLocalEuler.x) < 1f
+                && Mathf.Abs(_openLocalEuler.z) < 1f;
+
+            if (_alwaysPushAwayFromPlayer && isPureHorizontalDoor && interactorTransform != null)
+            {
+                return SimpleHingedDoor.ComputePushAwayYRotation(
+                    _doorPivot,
+                    _closedLocalEuler,
+                    _openLocalEuler,
+                    _leafLocalCenterOffset,
+                    interactorTransform);
+            }
+
+            return Quaternion.Euler(_openLocalEuler);
+        }
+
+        private IEnumerator SwingDoorRoutine(Quaternion endRot)
         {
             Quaternion startRot = _doorPivot.localRotation;
-            Quaternion endRot = Quaternion.Euler(_openLocalEuler);
             float elapsed = 0f;
 
             while (elapsed < _openDuration)
