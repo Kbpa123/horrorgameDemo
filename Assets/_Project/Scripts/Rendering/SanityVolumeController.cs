@@ -273,6 +273,18 @@ namespace HorrorGame.Rendering
             }
         }
 
+        // 室内沿用复古滤镜，收低曝光，走出庭院门后恢复序幕暖色。
+        public void SetWardLighting(bool powered)
+        {
+            _isTransitioning = false;
+            _currentState = _prologueProfile;
+            _currentState.colorFilter = new Color(.78f, .92f, 1f);
+            _currentState.postExposure = powered ? -.4f : -1.45f;
+            _currentState.saturation = -24f;
+            _currentState.bloomIntensity = .2f;
+            ApplyProfileToTargets(_currentState);
+        }
+
         private void Update()
         {
             if (!_isTransitioning)

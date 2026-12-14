@@ -62,6 +62,7 @@ namespace HorrorGame.Editor
         {
             SharedAssets assets = PrepareNewScene(out Scene scene, out int interactableLayer);
 
+            assets.ChineseFont = SunCourtBuilder.WardFont(assets.ChineseFont);
             SetupBaseLighting(
                 new Color(0.24f, 0.20f, 0.12f),
                 new Color(0.88f, 0.74f, 0.44f),
@@ -95,56 +96,18 @@ namespace HorrorGame.Editor
             GameObject bladeH = CreateBox("Blade_Horizontal", bladesObj.transform, Vector3.zero, new Vector3(5.6f, 0.28f, 0.10f), assets.WoodMat);
             UnityEngine.Object.DestroyImmediate(bladeH.GetComponent<Collider>());
 
-            CreateBox("LampPost_Left", root.transform, new Vector3(-2.6f, 1.4f, -3.0f), new Vector3(0.14f, 2.8f, 0.14f), assets.WoodMat);
-            CreateBox("LampHead_Left", root.transform, new Vector3(-2.6f, 2.9f, -3.0f), new Vector3(0.32f, 0.28f, 0.32f), assets.LampShadeMat);
-            CreateBox("LampPost_Right", root.transform, new Vector3(2.6f, 1.4f, 3.0f), new Vector3(0.14f, 2.8f, 0.14f), assets.WoodMat);
-            CreateBox("LampHead_Right", root.transform, new Vector3(2.6f, 2.9f, 3.0f), new Vector3(0.32f, 0.28f, 0.32f), assets.LampShadeMat);
-
-            CreatePointLight("Light_Prologue_Warm1", root.transform, new Vector3(0f, 4.2f, -4f), new Color(1f, 0.86f, 0.52f), 16f, 5.5f);
-            CreatePointLight("Light_Prologue_Warm2", root.transform, new Vector3(0f, 4.4f, 5f), new Color(1f, 0.86f, 0.52f), 18f, 6.2f);
-
-            Transform spawn = CreateAnchor("Spawn_Prologue", root.transform, new Vector3(0f, 0f, -8.5f), Quaternion.identity);
-
-            GameObject triggerObj = new GameObject("Trigger_Prologue_Hijack");
-            triggerObj.transform.SetParent(root.transform, false);
-            triggerObj.transform.position = new Vector3(0f, 1.2f, 5.2f);
-            BoxCollider trigCol = triggerObj.AddComponent<BoxCollider>();
-            trigCol.isTrigger = true;
-            trigCol.size = new Vector3(4.5f, 2.4f, 2.2f);
-
-            StageTriggerZone hijackTrigger = triggerObj.AddComponent<StageTriggerZone>();
-            SerializedObject trigSo = new SerializedObject(hijackTrigger);
-            trigSo.FindProperty("_requireSpecificStage").boolValue = true;
-            trigSo.FindProperty("_requiredStage").enumValueIndex = GetEnumPropertyIndex(
-                trigSo.FindProperty("_requiredStage"),
-                StoryStage.Prologue_Windmill.ToString());
-            trigSo.FindProperty("_advanceStageOnTrigger").boolValue = false;
-            trigSo.FindProperty("_triggerOnce").boolValue = true;
-            trigSo.FindProperty("_gizmoColor").colorValue = new Color(1f, 0.84f, 0.35f, 0.30f);
-            trigSo.ApplyModifiedPropertiesWithoutUndo();
-
-            GameObject hijackShadow = CreateBrotherShadowFigure("Shadow_PrologueHijack", root.transform, new Vector3(0f, 0f, 6.6f), Quaternion.Euler(0f, 180f, 0f), assets.ShadowMat, null, out _);
-            hijackShadow.SetActive(false);
-
+            Transform spawn = CreateAnchor("Spawn_Prologue", root.transform,new Vector3(0,0,-9.65f),Quaternion.identity);
             List<HorrorGame.Player.SecurityCameraFeed> feeds = new List<HorrorGame.Player.SecurityCameraFeed>();
             BuildPlayerRig(spawn, interactableLayer, assets, feeds, null, null, out FirstPersonController fpc, out PhoneMonitorController phone, out MainGameHUD mainHud);
             BindPhoneToClueReader(clueReaderUI, phone);
             BindBasicMainHudLabels(mainHud);
 
-            GameObject bridgeObj = new GameObject("PrologueBridge");
-            FullGameDirectorBridge bridge = bridgeObj.AddComponent<FullGameDirectorBridge>();
-            SerializedObject bSo = new SerializedObject(bridge);
-            bSo.FindProperty("_playerController").objectReferenceValue = fpc;
-            bSo.FindProperty("_windmillBlades").objectReferenceValue = bladesObj.transform;
-            bSo.FindProperty("_windmillSpinSpeed").floatValue = 28f;
-            bSo.FindProperty("_prologueHijackTrigger").objectReferenceValue = hijackTrigger;
-            bSo.FindProperty("_prologueHijackShadow").objectReferenceValue = hijackShadow;
-            bSo.FindProperty("_prologueHijackDuration").floatValue = 0.85f;
-            bSo.FindProperty("_prologueStartMonologue").stringValue = "阳光和黄风车真让人安心……沿着石板路走到风车前看看吧。";
-            bSo.FindProperty("_prologueHijackMonologue").stringValue = "那是什么？！别碰我——（后续将在此切入第一幕卧室场景）";
-            bSo.FindProperty("_enablePlaceholderAudio").boolValue = true;
-            bSo.ApplyModifiedPropertiesWithoutUndo();
-
+            phone.enabled=false;
+            GameObject.Find("PhoneModelRoot")?.SetActive(false);
+            new SunCourtBuilder().Village(root.transform,bladesObj.transform,fpc,interactableLayer);
+            mainHud.enabled = false;
+            GameObject.Find("UI_Canvas").SetActive(false);
+            foreach(var text in root.GetComponentsInChildren<TMP_Text>(true))text.enabled=false;
             FinalizeScene(scene, Scene00Path);
         }
 
