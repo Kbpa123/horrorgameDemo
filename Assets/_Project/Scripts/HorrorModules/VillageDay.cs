@@ -6,7 +6,7 @@ using HorrorGame.Rendering;
 namespace HorrorGame.HorrorModules
 {
 // 序幕第一天的局部节拍，保持 GameDirector 的序章阶段。
-public sealed class VillageDay : MonoBehaviour
+public sealed partial class VillageDay : MonoBehaviour
 {
     public enum Beat
     {
@@ -16,7 +16,7 @@ public sealed class VillageDay : MonoBehaviour
         Greeting,
         Request,
         Bells,
-        Pickup,
+        Rendezvous, Chase,
         Return,
         Gather,
         Dance,
@@ -33,8 +33,6 @@ public sealed class VillageDay : MonoBehaviour
     Transform[] _items, _crowd, _marks, _lamps;
     [SerializeField]
     Transform _pivot, _blades, _torch, _pillow;
-    [SerializeField]
-    Texture2D _icons, _road;
     [SerializeField]
     AudioClip[] _sounds;
     [SerializeField]
@@ -91,17 +89,20 @@ public sealed class VillageDay : MonoBehaviour
     Transform Eye => _camera.transform;
     IEnumerator Start()
     {
+        Shader.SetGlobalFloat("_VillageSun", 1);
         _dayText = JsonUtility.FromJson<DayText>(_dialogue.text);
         _spawn = _player.transform.position;
         _caption.outlineColor = Color.black;
         _caption.outlineWidth = .22f;
         _ray = _player.GetComponent<PlayerInteraction>();
         _sound = gameObject.AddComponent<AudioSource>();
+        PrepareGaze();
         yield return Wake(false);
     }
     void Update()
     {
-        _blades.Rotate(0, 0, Time.deltaTime * 19);
+        TickRoute();
+        UpdateFair();
         if (Current == Beat.Gather && !_busy &&
             Vector3.Distance(_player.transform.position, _marks[6].position) < 1.65f)
             StartCoroutine(Dance());
@@ -148,6 +149,7 @@ public sealed class VillageDay : MonoBehaviour
     {
         if (_busy)
             return false;
+        if (id == ClapId || (id == BreadId && RuleStage)) return _rulesLive && RuleStage && CanOffer(id);
         switch (Current)
         {
         case Beat.Inspect:
@@ -159,9 +161,7 @@ public sealed class VillageDay : MonoBehaviour
         case Beat.Request:
             return id >= 3 && id <= 5;
         case Beat.Bells:
-            return id == 5 || id >= 6 && id <= 9;
-        case Beat.Pickup:
-            return id == 10;
+            return id == 5 || PuzzleAvailable(id);
         case Beat.Return:
             return id == 5;
         case Beat.Wash:
@@ -176,6 +176,16 @@ public sealed class VillageDay : MonoBehaviour
     {
         if (!Available(id))
             return;
+        if (_rulesLive && RuleStage && (id == BreadId || id == ClapId))
+        {
+            AcceptOffer(id);
+            return;
+        }
+        if (id >= 13 || id == 10)
+        {
+            UsePuzzle(id);
+            return;
+        }
         if (id >= 6 && id <= 9)
         {
             int k = id - 6;
@@ -186,6 +196,7 @@ public sealed class VillageDay : MonoBehaviour
             if (correct) _wrong = 0;
             if (!correct)
             {
+                MissedBell();
                 _step = 0;
                 _wrong = Time.time + .65f;
             }
@@ -195,16 +206,8 @@ public sealed class VillageDay : MonoBehaviour
                 _lamps[j].gameObject.SetActive(j < _step);
             if (_step == _pattern.Length)
             {
-                Current = Beat.Pickup;
                 _items[10].gameObject.SetActive(true);
             }
-            return;
-        }
-        if (id == 10)
-        {
-            SimpleInventory.Instance.AddItem(Key);
-            _items[10].gameObject.SetActive(false);
-            Current = Beat.Return;
             return;
         }
         StartCoroutine(Action(id));
@@ -251,7 +254,7 @@ public sealed class VillageDay : MonoBehaviour
         else if (id <= 5)
         {
             bool returning = Current == Beat.Return;
-            if (returning && !SimpleInventory.Instance.ConsumeItem(Key))
+            if (returning && !HandOver())
             {
                 Hold(false);
                 yield break;
@@ -262,23 +265,27 @@ public sealed class VillageDay : MonoBehaviour
             _sound.pitch = id == 4 ? 1.12f : 1;
             _sound.Play();
             var npc = _items[id];
+            var speaker = _gazes[id - 3];
+            var speech = new Speech(_sound.clip);
             var initial = npc.rotation;
             npc.rotation =
                 Quaternion.LookRotation(Vector3.ProjectOnPlane(npc.position - _player.transform.position, Vector3.up));
             for (float t = 0; t < _sound.clip.length / _sound.pitch; t += Time.deltaTime)
             {
                 Caption(slot, t * _sound.pitch);
-                npc.Find("Head").localRotation = Quaternion.Euler(4 * Mathf.Sin(t * 6), 5 * Mathf.Sin(t * 3), 0);
+                speaker.Talk(speech.At(t * _sound.pitch));
                 yield return null;
             }
+            speaker.Talk(false);
             _caption.text = string.Empty;
             npc.rotation = initial;
             _sound.pitch = 1;
             _drawing = false;
             if (returning)
             {
-                Current = Beat.Gather;
-                StartCoroutine(Gather());
+                StopFair();
+                Current = Beat.Rendezvous;
+                Hold(false);
                 yield break;
             }
             Current = id == 5 ? Beat.Bells : Beat.Request;
@@ -305,6 +312,7 @@ public sealed class VillageDay : MonoBehaviour
     {
         var look=Eye.rotation;
         _sound.PlayOneShot(_sounds[4]);
+        var invitation = new Speech(_sounds[4]);
         var starts = new Vector3[6];
         for (int i = 0; i < 6; i++)
         {
@@ -313,6 +321,7 @@ public sealed class VillageDay : MonoBehaviour
         }
         for (float t = 0; t < 5; t += Time.deltaTime)
         {
+            _gazes[Baker].Talk(t < _sounds[4].length && invitation.At(t));
             if (t < _sounds[4].length) Caption(4, t);
             else _caption.text = string.Empty;
             Eye.rotation=Quaternion.Slerp(look,Quaternion.LookRotation(_marks[0].parent.position+Vector3.up-Eye.position),Mathf.Clamp01(t/2));
@@ -328,6 +337,7 @@ public sealed class VillageDay : MonoBehaviour
             }
             yield return null;
         }
+        _gazes[Baker].Talk(false);
         var view=Eye.eulerAngles;ResetEye();_player.SetLookRotation(view.y,Mathf.DeltaAngle(0,view.x));
         Hold(false);
     }
@@ -393,6 +403,9 @@ public sealed class VillageDay : MonoBehaviour
     }
     void OnDestroy()
     {
+        RestorePace();
+        Shader.SetGlobalFloat("_VillageSun", 0);
+        Shader.SetGlobalFloat(HomeLight, 0);
         Shader.SetGlobalVector("_VillageFire", Vector4.zero);
         if (_busy && GameDirector.Instance)
             GameDirector.Instance.ReleaseInputLock(Lock);
@@ -402,37 +415,12 @@ public sealed class VillageDay : MonoBehaviour
         if (!_camera)
             return;
         float w = Screen.width, h = Screen.height, s = h * .064f;
-        if (!_busy && Current != Beat.Morning)
+        if (!_busy && Current != Beat.Morning && Current != Beat.Chase)
         {
             GUI.DrawTexture(new Rect(w / 2 - 2, h / 2 - 2, 4, 4), Texture2D.whiteTexture);
-            if (_ray.HasValidTarget)
-                GUI.DrawTextureWithTexCoords(new Rect((w - s) / 2, h / 2 + 15, s, s), _icons, WardSequence.Tile(35));
-            int id = Current == Beat.Inspect    ? (_seen == 1 ? 1 : 0)
-                     : Current == Beat.Door     ? 2
-                     : Current == Beat.Greeting ? 3
-                     : Current == Beat.Bells    ? 6
-                     : Current == Beat.Pickup   ? 10
-                     : Current == Beat.Wash     ? 11
-                     : Current == Beat.Sleep    ? 12
-                                                : 5;
-            var target = Current == Beat.Gather ? _marks[6] : _items[id];
-            var pt = _camera.WorldToScreenPoint(target.position);
-            if (pt.z < 0)
-                pt.x = pt.x < w / 2 ? w : 0;
-            GUI.DrawTextureWithTexCoords(new Rect(Mathf.Clamp(pt.x - s / 2, 6, w - s - 6),
-                                                  Mathf.Clamp(h - pt.y - s * 1.85f, 8, h - s - 8), s, s),
-                                         _icons,
-                                         WardSequence.Tile(Time.time < _wrong       ? 42
-                                                           : id == 10               ? 9
-                                                           : id == 12               ? 6
-                                                           : Current == Beat.Gather ? 7
-                                                                                    : 35));
+            if (HasDrawings) DrawDirections(w, h, s);
         }
-        if (_drawing)
-        {
-            float width = Mathf.Min(w * .72f, h * 1.55f);
-            GUI.DrawTexture(new Rect((w - width) / 2, h * .265f, width, width * .325f), _road);
-        }
+        if (_drawing && HasDrawings) DrawErrand(w, h);
         if (_black > 0)
         {
             GUI.color = new Color(0, 0, 0, _black);
@@ -442,6 +430,23 @@ public sealed class VillageDay : MonoBehaviour
     }
     void OnDrawGizmos()
     {
+        DrawRoute(_mayorWalk, Color.green);
+        DrawRoute(_millerWalk, Color.magenta);
+        if (_arrival != null)
+            foreach (var t in _arrival)
+                if (t) Gizmos.DrawWireSphere(t.position, .26f);
+        if (_pier)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(_pier.position, PierRadius);
+            Gizmos.DrawWireCube(Bedroom.center, Bedroom.size);
+        }
+        if (_retryPoint)
+        {
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireSphere(_retryPoint.position, .3f);
+            Gizmos.DrawRay(_retryPoint.position, _retryPoint.forward);
+        }
         if (_marks == null)
             return;
         Gizmos.color = Color.yellow;

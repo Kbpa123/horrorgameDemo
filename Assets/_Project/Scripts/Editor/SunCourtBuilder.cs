@@ -151,7 +151,7 @@ internal sealed partial class SunCourtBuilder
             Random.state = state;
         }
     }
-    static void SetupLight(Transform root, Camera eye)
+    static Light SetupLight(Transform root, Camera eye)
     {
         var sun = Group("Afternoon", root, 0, 10, 0).gameObject.AddComponent<Light>();
         sun.type = LightType.Directional;
@@ -165,6 +165,7 @@ internal sealed partial class SunCourtBuilder
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
         RenderSettings.ambientLight = Color.white * .82f;
         RenderSettings.fogDensity = .011f;
+        return sun;
     }
 }
 }
